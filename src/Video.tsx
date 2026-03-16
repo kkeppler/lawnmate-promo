@@ -99,12 +99,10 @@ export const Video: React.FC = () => {
       */}
 
       {/* Voiceover — plays from start, synced to scenes */}
-      {/* Uncomment when voiceover file is added:
       <Audio
-        src={staticFile("assets/voiceover/narration.mp3")}
+        src={staticFile("assets/voiceover/narration.wav")}
         volume={1}
       />
-      */}
     </AbsoluteFill>
   );
 };
