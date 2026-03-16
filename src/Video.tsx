@@ -79,30 +79,56 @@ export const Video: React.FC = () => {
       {/* === AUDIO === */}
 
       {/* Background music — plays full duration, ducked when VO is active */}
-      {/* Uncomment when music file is added:
       <Audio
         src={staticFile("assets/music/background.mp3")}
         volume={(f) => {
+          // Duck to 25% when voiceover is playing, 60% in gaps
           const isVoiceoverActive = f < 1650;
-          const baseVolume = isVoiceoverActive ? 0.3 : 0.7;
+          const baseVolume = isVoiceoverActive ? 0.25 : 0.6;
+          // Fade in over first 30 frames
           const fadeIn = interpolate(f, [0, 30], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           });
-          const fadeOut = interpolate(f, [1770, 1800], [1, 0], {
+          // Fade out over last 45 frames
+          const fadeOut = interpolate(f, [1755, 1800], [1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           });
           return baseVolume * Math.min(fadeIn, fadeOut);
         }}
       />
-      */}
 
-      {/* Voiceover — plays from start, synced to scenes */}
-      <Audio
-        src={staticFile("assets/voiceover/narration.wav")}
-        volume={1}
-      />
+      {/* Voiceover — per-scene segments synced to scene timing */}
+      {/* Scene 1 VO: "You look at your lawn..." starts 1s in */}
+      <Sequence from={30} durationInFrames={180} name="vo-scene-1">
+        <Audio src={staticFile("assets/voiceover/scene-1.mp3")} volume={1} />
+      </Sequence>
+
+      {/* Scene 2 VO: "But where do you even start..." */}
+      <Sequence from={255} durationInFrames={240} name="vo-scene-2">
+        <Audio src={staticFile("assets/voiceover/scene-2.mp3")} volume={1} />
+      </Sequence>
+
+      {/* Scene 3 VO: "That's why we built LawnMate..." */}
+      <Sequence from={510} durationInFrames={180} name="vo-scene-3">
+        <Audio src={staticFile("assets/voiceover/scene-3.mp3")} volume={1} />
+      </Sequence>
+
+      {/* Scene 4 VO: "It tells you exactly what to do today..." */}
+      <Sequence from={750} durationInFrames={540} name="vo-scene-4">
+        <Audio src={staticFile("assets/voiceover/scene-4.mp3")} volume={1} />
+      </Sequence>
+
+      {/* Scene 5 VO: "No more guessing..." */}
+      <Sequence from={1350} durationInFrames={180} name="vo-scene-5">
+        <Audio src={staticFile("assets/voiceover/scene-5.mp3")} volume={1} />
+      </Sequence>
+
+      {/* Scene 6 VO: "Start your free lawn plan today." */}
+      <Sequence from={1590} durationInFrames={120} name="vo-scene-6">
+        <Audio src={staticFile("assets/voiceover/scene-6.mp3")} volume={1} />
+      </Sequence>
     </AbsoluteFill>
   );
 };
