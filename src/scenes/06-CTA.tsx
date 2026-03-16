@@ -88,7 +88,7 @@ export const CTA: React.FC = () => {
           fontFamily,
         }}
       >
-        Start your free lawn plan today.
+        Start your lawn plan today.
       </div>
     </AbsoluteFill>
   );
